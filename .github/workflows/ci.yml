@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.4
+          extensions: mbstring, pdo, pdo_pgsql, zip
+      - name: Install Composer dependencies
+        run: composer install --no-progress --no-suggest --prefer-dist
+      - name: Run PHPStan
+        run: composer require --dev phpstan/phpstan && vendor/bin/phpstan analyse
+      - name: Run Laravel Pint
+        run: composer require --dev laravel/pint && vendor/bin/pint
+
+  javascript:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [web, admin, seller]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: |
+          cd apps/${{ matrix.app }}
+          npm install
+      - name: Run ESLint
+        run: |
+          cd apps/${{ matrix.app }}
+          npm run lint
+      - name: Run TypeScript type check
+        run: |
+          cd apps/${{ matrix.app }}
+          npm run typecheck

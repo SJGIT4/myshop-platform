@@ -1,0 +1,48 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules
+
+# PHP
+vendor
+
+# Laravel
+bootstrap/cache/*
+storage/*.key
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# Next
+.next
+out
+
+# Build
+dist
+build
+
+# Coverage
+coverage
+
+# IDE
+.idea
+.vscode
+
+# Docker
+docker-data
+
+# Misc
+*.tmp
+*.swp
